@@ -96,9 +96,11 @@ Settings → Devices & services → ncSender → **Configure**:
 
 ## Controlling Home Assistant devices from ncSender's screen
 
-### HA Switches plugin (v0.5.0+)
+### HA Devices plugin (v0.5.0+)
 
-Install the **HA Switches** ncSender plugin from its own repo, [stmoha/ncsender-plugin-ha-switches](https://github.com/stmoha/ncsender-plugin-ha-switches)
+*Formerly HA Switches; renamed in plugin 0.2.0, same plugin and settings.*
+
+Install the **HA Devices** ncSender plugin from its own repo, [stmoha/ncsender-plugin-ha-switches](https://github.com/stmoha/ncsender-plugin-ha-switches)
 (ZIP on the latest release),
 add your devices (`Chiller, switch.chiller`, one per line), and allow the same entities in
 Configure → *Devices ncSender may switch*. No automation, no aux pin, and no limit on how many.
@@ -117,7 +119,7 @@ Configure → *Devices ncSender may switch*. No automation, no aux pin, and no l
 Each pin listed in options becomes `switch.ncsender_output_pN`, in step with ncSender's own
 Auxiliary I/O switch for that output. Only the board's **real, unclaimed** aux outputs work: grblHAL
 refuses higher numbers with `error:39` (on the SLB-EXT that leaves a few single-digit pins), so there
-are no free "virtual" pins. To switch HA devices without using a pin, use the HA Switches plugin above.
+are no free "virtual" pins. To switch HA devices without using a pin, use the HA Devices plugin above.
 
 1. **ncSender** → Settings → Advanced → Auxiliary I/O → *Add Output*: name it (e.g. "Shop Lights"),
    pick a free output on your board such as `M64 P2`. You now have a button on the main screen.

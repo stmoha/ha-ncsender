@@ -58,7 +58,7 @@ IMMEDIATE_KEYS = frozenset(
 _M_CODE = re.compile(r"(?<![A-Za-z0-9.])M0*(\d+)(?!\d)", re.IGNORECASE)
 _T_WORD = re.compile(r"(?<![A-Za-z])T\s*0*(\d+)", re.IGNORECASE)
 # "(HA switch.shop_lights ON)": a comment-only line, which grblHAL acknowledges
-# as a no-op. Sent by the HA Switches ncSender plugin, or written into a job.
+# as a no-op. Sent by the HA Devices ncSender plugin, or written into a job.
 # ncSender upper-cases what it sends, so match case-insensitively and lower-case
 # the entity ID; a job line carries an N-number prefix.
 _HA_COMMAND = re.compile(

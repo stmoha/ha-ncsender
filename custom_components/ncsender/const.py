@@ -26,12 +26,12 @@ CONF_OUTPUT_PINS = "output_pins"
 DEFAULT_OUTPUT_PINS = ""
 
 # Entities that "(HA <entity_id> ON|OFF|TOGGLE)" comment commands may control
-# (sent by the HA Switches ncSender plugin, or written into a G-code file).
+# (sent by the HA Devices ncSender plugin, or written into a G-code file).
 # Anything not listed is ignored, so a downloaded job can't reach other devices.
 CONF_HA_SWITCHES = "ha_switches"
 HA_SWITCH_DOMAINS = ["switch", "light", "fan", "input_boolean", "script"]
 EVENT_HA_COMMAND = "ncsender_ha_command"
-# Local-only webhook the HA Switches plugin posts to directly (works with the
+# Local-only webhook the HA Devices plugin posts to directly (works with the
 # controller off). Created once per entry and kept in entry.data.
 CONF_WEBHOOK_ID = "webhook_id"
 

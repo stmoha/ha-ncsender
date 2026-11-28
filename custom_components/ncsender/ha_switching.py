@@ -3,7 +3,7 @@
 Two ways in, one set of rules:
 - "(HA <entity_id> ON|OFF|TOGGLE)" comment lines that the controller acknowledged
   (seen in ncSender's command stream; needs the controller on and not in Hold).
-- A local-only webhook the HA Switches plugin posts to directly, so its buttons work
+- A local-only webhook the HA Devices plugin posts to directly, so its buttons work
   with the controller off, before homing, in an alarm and while a job is paused.
 
 Only entities in the "Devices ncSender may switch" option are touched. Every request
@@ -142,7 +142,7 @@ def register_webhook(hass: HomeAssistant, entry: ConfigEntry) -> callback:
     webhook.async_register(
         hass,
         DOMAIN,
-        "ncSender HA Switches",
+        "ncSender HA Devices",
         webhook_id,
         _handle,
         local_only=True,
