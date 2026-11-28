@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1 — 2026-11-28
+- The ncSender plugin is now called **HA Devices** (was HA Switches, plugin 0.2.0); the
+  Configure screen, webhook name and readme use the new name. Same plugin id, webhook and
+  options, so nothing to reconfigure.
+
 ## 0.5.0 — 2026-11-19 (after betas v0.5.0b1–b3)
 - **Switch HA devices from ncSender.** The integration now acts on comment lines of the form
   `(HA <entity_id> ON|OFF|TOGGLE)` once the controller acknowledges them, calling

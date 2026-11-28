@@ -1,15 +1,16 @@
 # Roadmap
 
-Status as of 2026-11-19. Keep this current — it replaces chat history as the project's memory.
+Status as of 2026-11-28. Keep this current — it replaces chat history as the project's memory.
 
 ## In flight
 
-- **v0.5.0 "HA Switches"** — branch `feature/ha-switches`: integration half done and tested
-  standalone; webhook route in betas b2/b3. The plugin moved to its own repo
-  [stmoha/ncsender-plugin-ha-switches](https://github.com/stmoha/ncsender-plugin-ha-switches) at
-  0.1.9 (2026-11-19). v0.5.0 released 2026-11-19 (after b3 was tested on the owner's machine); then
-  the ncSender plugin-registry PR (siganberg/ncSender.plugins-registry, `plugins.json`;
-  the entry is ready in the plugin repo's `registry-entry.json`, bump its `version` first).
+- **Rename HA Switches → HA Devices** (2026-11-28). Display name only: plugin id
+  `com.cncdocs.ha-switches` and repo name kept, because the plugin has been in ncSender's registry
+  since 2026-11-23 (siganberg/ncSender.plugins-registry PR #18) and a new id would orphan installs.
+  Plugin 0.2.0 committed to the plugin repo; integration v0.5.1 renames the Configure/webhook text.
+  Then a registry PR updating `name`/`version` (from the plugin repo's `registry-entry.json`).
+- **Next for HA Devices: read-only sensors** (chiller temperature, air pressure, dust bin…) through
+  the same webhook `states` call, limited to an allowlist like the switches.
 
 ## Owner's HA config (tracked)
 - `examples/automations/` — the seven CNC automations, the Live Activity script, and the helper
@@ -17,7 +18,7 @@ Status as of 2026-11-19. Keep this current — it replaces chat history as the p
   (`notify.mobile_app_iphone_24`, chiller/air/dust-collector switches). When the live config changes,
   update the example to match; when the integration's entity contract changes, update both.
 
-## "HA Switches" — HA-controlled buttons on ncSender's screen with zero HA-side setup
+## "HA Devices" (was "HA Switches") — HA-controlled buttons on ncSender's screen with zero HA-side setup
 
 **Problem.** Aux-output switches (v0.4.0) are limited to the board's real unclaimed outputs (a few),
 and mirroring each onto an HA device needs an automation or a label per switch — too much setup for

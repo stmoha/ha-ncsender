@@ -10,7 +10,8 @@ In the HACS default store since Oct 2026. Owner: stmoha. Author of ncSender: Fra
 - `tests/` — HA harness tests (`pytest-homeassistant-custom-component`). The harness needs Python 3.13
   and HA ≥ 2025.1; when the sandbox can't run it, test `client.py` standalone against a fake
   aiohttp server (pattern in git history: PR #1, PR #3) and syntax-check the rest with `ast.parse`.
-- The **HA Switches** ncSender plugin lives in its own repo, `stmoha/ncsender-plugin-ha-switches`
+- The **HA Devices** ncSender plugin (named HA Switches until 0.2.0; id `com.cncdocs.ha-switches`
+  and repo name kept so installs update in place) lives in its own repo, `stmoha/ncsender-plugin-ha-switches`
   (moved out of `ncsender-plugin/` here at 0.1.9, history kept; local clone
   `C:/Users/stefa/Documents/GitHub/ncsender-plugin-ha-switches`). Its integration side here is
   `ha_switching.py` (allowlist, webhook, comment handler) + `parse_ha_command` in `client.py`.
@@ -94,4 +95,4 @@ In the HACS default store since Oct 2026. Owner: stmoha. Author of ncSender: Fra
 - ~~`job_status: error` on successful completion (Pro)~~ — fixed upstream by Nov 2026.
 - ~~`isToolChanging` not set for ATC swaps (Pro)~~ — fixed upstream by Nov 2026.
 - Plugin sandbox has no network API; `Permissions` manifest field is parsed but unused. See
-  `docs/ROADMAP.md` → "HA Switches plugin" for the comment-G-code design that works without it.
+  `docs/ROADMAP.md` → "HA Devices plugin" for the comment-G-code design that works without it.
