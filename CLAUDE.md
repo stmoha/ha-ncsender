@@ -91,6 +91,13 @@ In the HACS default store since Oct 2026. Owner: stmoha. Author of ncSender: Fra
    The permission guard blocks Claude from creating releases; the owner clicks that button.
 4. HACS: users see the update; the owner's instance may need HACS → ncSender → ⋮ → Redownload.
 
+## Discord announcements (`#ha-switches-plugin`)
+- The **plugin repo** posts each release there itself (`.github/workflows/discord-announce.yml`,
+  called by its release build). Don't post updates by hand; integration releases are not announced.
+- The channel webhook is that repo's Actions secret `DISCORD_WEBHOOK_URL`. Both repos are public and
+  the URL alone lets anyone post — never write it into a file, commit, PR or log. Only the owner
+  sets it (`gh secret set DISCORD_WEBHOOK_URL --repo stmoha/ncsender-plugin-ha-switches`).
+
 ## Upstream items to raise with Francis (ncSender)
 - ~~`job_status: error` on successful completion (Pro)~~ — fixed upstream by Nov 2026.
 - ~~`isToolChanging` not set for ATC swaps (Pro)~~ — fixed upstream by Nov 2026.
