@@ -57,6 +57,10 @@ IMMEDIATE_KEYS = frozenset(
 
 _M_CODE = re.compile(r"(?<![A-Za-z0-9.])M0*(\d+)(?!\d)", re.IGNORECASE)
 _T_WORD = re.compile(r"(?<![A-Za-z])T\s*0*(\d+)", re.IGNORECASE)
+# "( … )" and "; …" comments. The controller never runs what is in them, so M and
+# T words are looked for with comments removed. Whichever opens first wins, and
+# neither runs past the end of its line.
+_COMMENT = re.compile(r"\([^)\n]*\)?|;[^\n]*")
 # "(HA switch.shop_lights ON)": a comment-only line, which grblHAL acknowledges
 # as a no-op. Sent by the HA Devices ncSender plugin, or written into a job.
 # ncSender upper-cases what it sends, so match case-insensitively and lower-case
@@ -272,7 +276,7 @@ class NcSenderClient:
             self.coolant["flood"] = False
             self.coolant["mist"] = False
             return
-        for m in _M_CODE.finditer(command):
+        for m in _M_CODE.finditer(_COMMENT.sub(" ", command)):
             code = int(m.group(1))
             if code == 8:
                 self.coolant["flood"] = True
@@ -285,9 +289,10 @@ class NcSenderClient:
     def _track_tool_change_command(self, command: str) -> None:
         """Record each acknowledged M6 — fires before the swap, independent of
         how the sender or an ATC plugin tracks tool-change state afterwards."""
-        if not any(int(m.group(1)) == 6 for m in _M_CODE.finditer(command)):
+        code = _COMMENT.sub(" ", command)
+        if not any(int(m.group(1)) == 6 for m in _M_CODE.finditer(code)):
             return
-        t = _T_WORD.search(command)
+        t = _T_WORD.search(code)
         requested = int(t.group(1)) if t else None
         self.last_tool_change = {
             "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
