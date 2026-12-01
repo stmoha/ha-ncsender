@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2 — 2026-11-30
+- Fixed: M-codes written inside G-code comments (`( … )` or after `;`) were treated as real ones.
+  A line such as `(NEXT: M6 T2)` updated the tool-change sensor, so automations on it could fire
+  with no tool change, and `(TURN M8 ON BY HAND)` changed the flood or mist state. Comments are now
+  ignored when looking for M6/M7/M8/M9/M2/M30 and T words. `(HA …)` commands work as before.
+
 ## 0.5.1 — 2026-11-28
 - The ncSender plugin is now called **HA Devices** (was HA Switches, plugin 0.2.0); the
   Configure screen, webhook name and readme use the new name. Same plugin id, webhook and
